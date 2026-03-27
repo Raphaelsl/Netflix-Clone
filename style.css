@@ -1,0 +1,216 @@
+
+/* Dark/Light mode support */
+.dark-mode {
+    background: #141414;
+    color: #fff;
+}
+.light-mode {
+    background: #f5f5f5;
+    color: #222;
+}
+
+body.dark-mode header h1 {
+    color: #fff;
+    text-shadow: 2px 2px 8px #000a;
+}
+body.light-mode header h1 {
+    color: #222;
+    text-shadow: 2px 2px 8px #fff8;
+}
+
+body.light-mode .profile {
+    background: #fff;
+    color: #222;
+    box-shadow: 0 4px 24px #0001;
+}
+body.light-mode .profile:hover {
+    background: #f0f0f0;
+    box-shadow: 0 8px 32px #b0060f33;
+}
+
+body.light-mode figcaption {
+    color: #222; /* Define a cor do texto para escuro no modo claro */
+}
+
+
+body {
+    /* default, overridden by .dark-mode/.light-mode */
+    background: #141414;
+    color: #fff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 0 1rem 0;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    margin: 0;
+    text-shadow: 2px 2px 8px #000a;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.profiles {
+    /* Remove bullet points from the profile list */
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        align-items: center;
+        justify-content: center;
+    }
+        margin-top: 2rem;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .profiles ul {
+        flex-direction: row;
+        gap: 2.5rem;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.profile {
+    background: #222;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 24px #000a;
+    padding: 1.5rem 1rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.profile:hover {
+    transform: scale(1.07);
+    box-shadow: 0 8px 32px #e5091477;
+    background: #333;
+    
+}
+
+.profile img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;  
+    margin-bottom: 1rem;
+    background: #111;
+}
+
+figcaption {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem 0 1rem 0;
+    color: #888;
+    font-size: 1rem;
+}
+
+/* --- Responsividade --- */
+
+/* Para telas menores que 1024px (tablets e desktops menores) */
+@media (max-width: 1024px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    .profiles {
+        gap: 1.8rem; /* Reduz um pouco o espaçamento entre os perfis */
+        margin-top: 1.5rem;
+    }
+
+    .profile {
+        padding: 1.2rem 0.8rem 0.8rem 0.8rem; /* Ajusta o padding do perfil */
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+}
+
+/* Para telas menores que 768px (smartphones) */
+@media (max-width: 768px) {
+    header {
+        padding: 1.5rem 0 0.8rem 0;
+    }
+
+    header h1 {
+        font-size: 1.8rem; /* Reduz o tamanho do título principal */
+    }
+
+    .profiles {
+        flex-wrap: wrap; /* Permite que os perfis quebrem para a próxima linha */
+        gap: 1rem; /* Reduz o espaçamento entre os perfis */
+        margin-top: 1rem;
+        padding: 0 1rem; /* Adiciona um pequeno padding nas laterais para não colar nas bordas */
+    }
+
+    .profile {
+        width: calc(50% - 1rem); /* Dois perfis por linha, considerando o gap */
+        max-width: 150px; /* Limita o tamanho máximo do perfil */
+        padding: 1rem 0.5rem 0.5rem 0.5rem;
+        box-shadow: 0 2px 10px #000a; /* Ajusta a sombra */
+    }
+
+    .profile img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 0.8rem;
+    }
+
+    figcaption {
+        font-size: 0.9rem;
+        margin-top: 0.3rem;
+    }
+
+    footer {
+        padding: 1rem 0 0.5rem 0;
+        font-size: 0.8rem;
+    }
+    ul {
+        gap: 4rem; /* aumenta o espaçamento entre os perfis */
+    }
+}
+
+/* Para telas muito pequenas (ex: smartphones menores), um perfil por linha */
+@media (max-width: 480px) {
+    .profile {
+        width: calc(100% - 2rem); /* Um perfil por linha, considerando o padding do .profiles */
+        max-width: 200px; /* Ajusta o tamanho máximo */
+    }
+}
